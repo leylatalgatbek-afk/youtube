@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>YouTube Clone</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f9f9f9;
+      }
+
+      /* HEADER */
+      .header {
+        height: 56px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .header .left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 20px;
+      }
+
+      .logo {
+        color: red;
+        font-weight: bold;
+      }
+
+      .header .center {
+        display: flex;
+        width: 40%;
+      }
+
+      .header input {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #ccc;
+      }
+
+      .header button {
+        width: 50px;
+        border: 1px solid #ccc;
+        cursor: pointer;
+      }
+
+      .header .right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        background: #000;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* LAYOUT */
+      .container {
+        display: flex;
+      }
+
+      .sidebar {
+        width: 220px;
+        background: #fff;
+        height: calc(100vh - 56px);
+        padding: 10px;
+      }
+
+      .sidebar .item {
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 8px;
+      }
+
+      .sidebar .item:hover {
+        background: #eee;
+      }
+
+      .content {
+        flex: 1;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      /* VIDEO CARD */
+      .card {
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .thumb {
+        width: 100%;
+        height: 150px;
+        background: #ccc;
+      }
+
+      .info {
+        padding: 10px;
+      }
+
+      .title {
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      /* SHORTS */
+      .shorts-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .short {
+        height: 450px;
+        background: #000;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+      }
+      .profile-menu {
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        width: 260px;
+        background: #212121;
+        color: #fff;
+        border-radius: 10px;
+        display: none;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        z-index: 1000;
+      }
+
+      .profile-header {
+        display: flex;
+        gap: 10px;
+        padding: 15px;
+        align-items: center;
+      }
+
+      .profile-header p {
+        font-size: 12px;
+        color: #aaa;
+      }
+
+      .avatar.big {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      .menu-item {
+        padding: 12px 15px;
+        cursor: pointer;
+      }
+
+      .menu-item:hover {
+        background: #383838;
+      }
+      .thumb img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+      }
+      .thumb img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="left">
+        <i class="fa-solid fa-bars"></i>
+        <span class="logo">YouTube</span>
+      </div>
+
+      <div class="center">
+        <input type="text" placeholder="Search" />
+        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <div class="right">
+        <i class="fa-solid fa-video"></i>
+        <i class="fa-solid fa-bell"></i>
+
+        <div class="avatar" id="avatar">U</div>
+
+        <div class="profile-menu" id="profileMenu">
+          <div class="profile-header">
+            <div class="avatar big">U</div>
+            <div>
+              <strong>Talgatbek Leyla</strong>
+              <p>@talgatbek</p>
+            </div>
+          </div>
+          <hr />
+          <div class="menu-item">Your channel</div>
+          <div class="menu-item">YouTube Studio</div>
+          <div class="menu-item">Switch account</div>
+          <div class="menu-item">Sign out</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <aside class="sidebar">
+        <div class="item" id="btn-home">
+          <i class="fa-solid fa-house"></i> Home
+        </div>
+
+        <div class="item" id="btn-shorts">
+          <i class="fa-solid fa-fire"></i> Shorts
+        </div>
+
+        <div class="item" id="btn-subs">
+          <i class="fa-solid fa-tv"></i> Subscriptions
+        </div>
+
+        <hr />
+        <div class="item"><i class="fa-solid fa-clock"></i> History</div>
+        <div class="item"><i class="fa-solid fa-thumbs-up"></i> Liked</div>
+      </aside>
+
+      <main class="content" id="videos"></main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
